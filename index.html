@@ -3,177 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luxury Perfumes Store</title>
+    <title>Elite Perfume Store - Premium Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
         :root {
             --primary-color: #b19470;
+            --gold: #ffce00;
+            --dark: #111;
             --bg-color: #f8f9fa;
             --card-bg: #ffffff;
-            --text-main: #333;
             --whatsapp-green: #25D366;
             --new-tag-color: #e74c3c;
+            --sold-out-bg: #000;
         }
 
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: var(--bg-color); 
-            margin: 0; padding: 0; text-align: center; color: var(--text-main);
-        }
-        
-        .header {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(255, 255, 255, 0.98);
-            padding: 10px 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            backdrop-filter: blur(5px);
+        html { scroll-behavior: smooth; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-color); color: var(--dark); }
+
+        /* --- Hero Banner (The Fixed Part) --- */
+        .hero-banner {
+            display: flex; width: 100%; max-width: 1100px; min-height: 450px;
+            background: #fff; margin: 20px auto; position: relative;
+            overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.1); border-radius: 15px;
         }
 
-        .cart-top-corner {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            cursor: pointer;
-            color: var(--primary-color);
-            font-size: 26px;
-            transition: 0.3s;
-        }
-        
-        .cart-badge {
-            position: absolute; top: -8px; right: -10px;
-            background: #e74c3c; color: white;
-            border-radius: 50%; padding: 2px 7px; font-size: 12px; font-weight: bold;
-            border: 2px solid white;
+        .left-content { 
+            flex: 1; padding: 40px; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center; 
+            z-index: 20; background: white; 
         }
 
-        #searchInput { 
-            width: 80%; max-width: 450px; padding: 12px 25px; 
-            border-radius: 30px; border: 2px solid var(--primary-color); 
-            font-size: 16px; outline: none; margin-top: 5px;
-            text-align: left;
+        .brand-name { 
+            font-family: 'Cinzel', serif; font-size: clamp(28px, 6vw, 50px); 
+            font-weight: 700; letter-spacing: 8px; text-transform: uppercase; 
+            border-bottom: 2px solid var(--gold); margin-bottom: 10px; 
         }
 
-        .perfume-grid { 
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
-            gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto;
+        .main-title { 
+            font-family: 'Playfair Display', serif; font-size: clamp(40px, 8vw, 70px); 
+            font-weight: 900; line-height: 1; margin: 15px 0; 
+            background: linear-gradient(to right, #111 20%, #888 40%, #111 60%); 
+            background-size: 200% auto; -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; 
         }
 
-        /* تعديل البطاقة لتسمح بوضع الشريط */
-        .card { 
-            background: var(--card-bg); border-radius: 20px; padding: 15px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s ease;
-            display: flex; flex-direction: column; cursor: pointer;
-            position: relative; overflow: hidden;
-        }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        .card img { width: 100%; height: 160px; object-fit: contain; margin-bottom: 10px; }
-        .card h3 { font-size: 14px; margin: 10px 0; height: 40px; overflow: hidden; text-align: left; }
-
-        /* تصميم شريط "جديد" */
-        .new-badge {
-            position: absolute;
-            top: 12px;
-            left: -35px;
-            background: var(--new-tag-color);
-            color: white;
-            padding: 5px 40px;
-            font-size: 10px;
-            font-weight: bold;
-            transform: rotate(-45deg);
-            z-index: 5;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            text-transform: uppercase;
+        .btn-premium { 
+            background: var(--dark); color: white; padding: 15px 50px; 
+            text-decoration: none; font-weight: bold; font-size: 14px; 
+            letter-spacing: 2px; border: 1px solid var(--dark); transition: 0.3s; 
         }
 
-        /* تأثير اللمعة */
-        .new-badge::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
-            animation: shine 2.5s infinite;
+        .btn-premium:hover { background: transparent; color: var(--dark); }
+
+        /* --- Image Animation Effect (Fixed) --- */
+        .right-visual { 
+            flex: 1; background: #f7f7f7; display: flex; 
+            align-items: flex-end; justify-content: center; overflow: hidden; 
         }
 
-        @keyframes shine {
-            0% { left: -100%; }
-            20% { left: 100%; }
-            100% { left: 100%; }
+        .img-container {
+            height: 95%; display: flex; align-items: flex-end; justify-content: center;
+            transition: transform 0.7s cubic-bezier(0.2, 0, 0.2, 1);
         }
 
-        .price-info { font-size: 12px; text-align: left; background: #fffcf8; border-radius: 10px; padding: 5px; }
-        .price-row { display: flex; justify-content: space-between; padding: 8px 5px; border-bottom: 1px dashed #eee; transition: 0.2s; }
-        .price-row:hover { color: var(--primary-color); background: #fdf5eb; border-radius: 5px; }
-        .price-val { font-weight: bold; color: var(--primary-color); }
+        .hero-banner:hover .img-container { transform: scale(1.1); }
 
-        .cart-modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center;
-        }
-        .modal-content {
-            background: white; width: 90%; max-width: 450px; border-radius: 25px;
-            padding: 25px; text-align: left; max-height: 90vh; overflow-y: auto;
-            animation: slideUp 0.3s;
-        }
-        @keyframes slideUp { from {transform: translateY(50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
-
-        .customer-info { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .customer-info input { padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none; font-family: inherit; }
-        
-        .total-box {
-            margin-top: 20px; padding: 15px; background: #fdf5eb;
-            border-radius: 12px; font-weight: bold; font-size: 18px;
-            color: var(--primary-color); display: flex; justify-content: space-between;
+        .img-container img { 
+            height: 90%; object-fit: contain; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); 
         }
 
-        .btn-send {
-            background: var(--whatsapp-green); color: white; width: 100%;
-            padding: 15px; border: none; border-radius: 15px; font-weight: bold;
-            font-size: 16px; cursor: pointer; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;
-        }
+        /* --- Header & Search --- */
+        .header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.98); padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); backdrop-filter: blur(5px); text-align: center; }
+        #searchInput { width: 85%; max-width: 450px; padding: 12px 25px; border-radius: 30px; border: 2px solid var(--primary-color); font-size: 16px; outline: none; }
+        .cart-top-corner { position: absolute; top: 15px; right: 20px; cursor: pointer; color: var(--primary-color); font-size: 26px; }
+        .cart-badge { position: absolute; top: -8px; right: -10px; background: var(--new-tag-color); color: white; border-radius: 50%; padding: 2px 7px; font-size: 12px; font-weight: bold; }
 
-        #toast {
-            visibility: hidden; min-width: 180px; background-color: #333; color: #fff;
-            text-align: center; border-radius: 50px; padding: 10px;
-            position: fixed; z-index: 4000; bottom: 30px; left: 50%; transform: translateX(-50%);
-        }
-        #toast.show { visibility: visible; animation: fadeInOut 2s; }
+        /* --- Grid & Cards --- */
+        .perfume-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 25px; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: var(--card-bg); border-radius: 20px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-8px); }
+        .card img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 10px; }
+        .new-badge { position: absolute; top: 12px; left: -35px; background: var(--new-tag-color); color: white; padding: 5px 40px; font-size: 10px; font-weight: bold; transform: rotate(-45deg); z-index: 5; }
+        .sold-out-badge { position: absolute; top: 12px; right: -35px; background: var(--sold-out-bg); color: white; padding: 5px 40px; font-size: 10px; font-weight: bold; transform: rotate(45deg); z-index: 5; }
 
-        @media (max-width: 480px) { 
-            .perfume-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .cart-top-corner { right: 15px; font-size: 24px; }
-        }
+        .price-info { font-size: 12px; text-align: left; background: #fffcf8; border-radius: 10px; padding: 5px; margin-top: auto; }
+        .price-row { display: flex; justify-content: space-between; padding: 8px 5px; border-bottom: 1px dashed #eee; cursor: pointer; }
+
+        /* --- Cart Modal --- */
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center; }
+        .modal-content { background: white; width: 90%; max-width: 450px; border-radius: 25px; padding: 25px; max-height: 80vh; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes cartShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(15deg); } 75% { transform: rotate(-15deg); } }
+        .animate-cart { animation: cartShake 0.4s ease-in-out; }
+
+        @media (max-width: 768px) { .hero-banner { flex-direction: column; margin: 10px; } .left-content { order: 2; } .right-visual { height: 300px; order: 1; } .perfume-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body>
 
-    <div id="toast">Added to cart ✨</div>
+    <div class="hero-banner">
+        <div class="left-content">
+            <h2 class="brand-name">Elite</h2>
+            <h1 class="main-title">PERFUME<br>STORE</h1>
+            <a href="#searchSection" class="btn-premium">SHOP NOW</a>
+        </div>
+        <div class="right-visual">
+            <div class="img-container">
+                <img src="https://i.ibb.co/gZSw9sj2/5db544b5-d6fb-4f3a-9aab-ab43d4f0b1fb.png" alt="Luxury">
+            </div>
+        </div>
+    </div>
 
-    <div class="header">
-        <div class="cart-top-corner" id="cartBtn" onclick="toggleCart()">
+    <div class="header" id="searchSection">
+        <div class="cart-top-corner" onclick="toggleCart()">
             <i class="fas fa-shopping-cart"></i>
             <span class="cart-badge" id="cartCount">0</span>
         </div>
-        <input type="text" id="searchInput" placeholder="Search for your perfume..." onkeyup="filterPerfumes()">
+        <input type="text" id="searchInput" placeholder="Search for perfumes..." onkeyup="filterPerfumes()">
     </div>
 
     <div class="perfume-grid" id="perfumeContainer"></div>
 
     <div class="cart-modal" id="cartModal">
         <div class="modal-content">
-            <h2 style="text-align:center; color:var(--primary-color); margin: 0 0 20px 0;">Your Shopping Cart</h2>
+            <h2 style="text-align:center; color:var(--primary-color);">Your Cart</h2>
             <div id="cartItemsList"></div>
-            <div class="total-box">
-                <span>Total Amount:</span>
-                <span id="totalValue">0€</span>
+            <div id="cartTotal" style="text-align: right; font-weight: bold; margin: 15px 0; padding-top: 10px; border-top: 2px solid #eee;">Total: 0€</div>
+            <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="custName" placeholder="Full Name" style="padding:12px; border-radius:10px; border:1px solid #ddd;">
+                <input type="text" id="custCity" placeholder="Address" style="padding:12px; border-radius:10px; border:1px solid #ddd;">
             </div>
-            <div class="customer-info">
-                <input type="text" id="custName" placeholder="Full Name">
-                <input type="text" id="custCity" placeholder="Address (City, Street)">
-            </div>
-            <button class="btn-send" onclick="sendToWhatsApp()">
-                <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+            <button onclick="sendToWhatsApp()" style="background:var(--whatsapp-green); color:white; width:100%; padding:15px; border:none; border-radius:15px; margin-top:15px; cursor:pointer; font-weight:bold;">
+                Order via WhatsApp
             </button>
-            <p style="text-align:center; color:#999; cursor:pointer; margin-top:15px" onclick="toggleCart()">Close</p>
+            <p style="text-align:center; color:#999; cursor:pointer; margin-top:15px;" onclick="toggleCart()">Close</p>
         </div>
     </div>
 
@@ -181,125 +150,125 @@
         const myWhatsApp = "963995566860"; 
         let cart = [];
 
-        // أضفت خاصية isNew لتحديد العطور الجديدة
+        // ضع الـ 450 عطر هنا كما هي
         const perfumes = [
-            { id: "00146", name: "Afternoon swim", isNew: true, prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://my.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-afternoon-swim--LP0313_PM2_Front%20view.png?wid=1090&hei=1090" },
-            { id: "00214", name: "Amuage guidance",isNew: false, prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://cdn2.parfumdreams.de/image/cms/314301-1.webp?imwidth=1091" },
-            { id: "00101", name: " Anfas Ishq", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://www.beauty-concept-shop.de/thumbnail/81/c7/b8/1671702892/121311_img-2625-anfas-ishq_720_1920x1920.jpg?ts=1671702892" },
-            { id: "00081", name: " Anfas Salam", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://cdn.idealo.com/folder/Product/201247/1/201247169/s1_produktbild_max/anfas-salam-eau-de-parfum-75ml.jpg" },
-            { id: "00023", name: "Aqua di Gio Profondo", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://cdn2.parfumdreams.de/image/product/129672-207127-8-119.webp?box=528" },
-            { id: "43204", name: "Arabian Oud Amiri", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/2f/2f0a15-amiri-arabian-oud_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "00206", name: "Arabian Oud Madawi", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/b5/b5_9ec50d0c904cb3f6902922aaaa6aee68483685fd_1200.jpg" },
-            { id: "43204", name: "Arabian oud Madawi Gold", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/7c/7ce50d-madawi-40-years-gold-edition-arabian-oud_1200.jpg" },
-            { id: "43204", name: "Arabian oud Resala", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/a3/a3_9be5a9dc1fe5bf548888042462dcc2bec122c8d8_1200.jpg" },
-            { id: "43204", name: " Armani black code", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/7e/7e2da4-armani-code-2004-black-code-eau-de-toilette-giorgio-armani_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "Armani Code", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/6e/6e_2cfddd5a735032ecd9367baf8882a844e523b87b_1200.jpg" },
-            { id: "00046", name: "Armani My way", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/b8/b89db8-my-way-eau-de-parfum-giorgio-armani_1200.jpg" },
-            { id: "00047", name: "Armani Si", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f4/f451c2-si-eau-de-parfum-giorgio-armani_1200.jpg" },
-            { id: "43204", name: "Armani Si Passione Eclat", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0e/0e7719-si-passione-eclat-giorgio-armani_1200.jpg" },
-            { id: "00019", name: "Armani stronger with you", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a5/a54c0e-emporio-armani-stronger-with-you-giorgio-armani_1200.jpg" },
-            { id: "43204", name: "Armani stronger with you amber", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/cc/cc_3e612cd9230503215cd523ff5083602757163534_1200.jpg" },
-            { id: "00020", name: "Armani stronger with you intensly", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/5b/5b_5910b2eb7eba014b291393786d563ba7c2f34894_1200.jpg" },
-            { id: "43204", name: "Armani stronger with you leather", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/91/91952c-emporio-armani-stronger-with-you-leather-giorgio-armani_1200.jpg" },
-            { id: "00021", name: "ArmaniAqua di Gio", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/0b/0be6c4-acqua-di-gio-pour-homme-eau-de-toilette-giorgio-armani_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "00022", name: "ArmaniAqua di Gio Profumo", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/02/02b55d-acqua-di-gio-profumo-parfum-giorgio-armani_1200.jpg" },
-            { id: "00179", name: "Atkinson oud save the king", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b2/b28f3c-oud-save-the-king-eau-de-parfum-atkinsons_1200.jpg" },
-            { id: "00193", name: "Azzaro Chrome", prices: {"100g": "€22", "250g": "€50", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/ce/cee179-chrome-eau-de-toilette-azzaro_1200.jpg" },
-            { id: "00076", name: "Azzaro most wanted", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0e/0e0c48-the-most-wanted-parfum-azzaro_1200.jpg" },
-            { id: "00122", name: "Baccarat Rouge 540", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/23/23e616-baccarat-rouge-540-eau-de-parfum-maison-francis-kurkdjian_1200.jpg" },
-            { id: "00100", name: "Bianco Latte", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/a2/a2_dda16b99e8f0090c48786f9f1a9953cf142783df_1200.jpg" },
-            { id: "00169", name: "Black Afgano", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/54/54f7d0-black-afgano-extrait-de-parfum-nasomatto_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Blanche bete", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/31/31cc3a-blanche-bete-liquides-imaginaires_1200.jpg" },
-            { id: "00077", name: "Bleu de Chanel", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/c8/c8_f8e5b8821be9d3f7890bcec35495974ad20ae396_1200.jpg" },
-            { id: "00156", name: "Blond Amber", prices: {"100g": "€26", "250g": "€60", "500g": "€110", "1000g": "€200"}, img: "https://media.parfumo.com/perfumes/5e/5eb07e-xxi-art-deco-blonde-amber-clive-christian_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "00185", name: "Boss Bottled", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/36/360206_boss-bottled-eau-de-toilette-hugo-boss_1200.jpg" },
-            { id: "00075", name: "Boss Bottled Elexier", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/c2/c20b08-boss-bottled-elixir-hugo-boss_1200.jpg" },
-            { id: "00198", name: "Boss Bottled Tonic", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/e4/e4db85-boss-bottled-tonic-hugo-boss_1200.jpg" },
-            { id: "43204", name: "Boss the scent elixir", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ce/ce3f91_the-scent-elixir-for-him-hugo-boss_1200.jpg" },
-            { id: "43204", name: " Boss the scent magnetic", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/29/29832e_the-scent-magnetic-for-him-hugo-boss_1200.jpg" },
-            { id: "00073", name: " Boss the scent man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/25/25f7b0_the-scent-for-him-eau-de-toilette-hugo-boss_1200.jpg" },
-            { id: "43204", name: "Bulgari Black Orient", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/1b/1baa58-bvlgari-man-black-orient-bvlgari_1200.jpg" },
-            { id: "00215", name: "Bulgari Tygar", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/96/9643ed-le-gemme-tygar-bvlgari_1200.jpg" },
-            { id: "00038", name: "Burberry Goddess", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/37/37a565-goddess-eau-de-parfum-burberry_1200.jpg" },
-            { id: "00043", name: "Burberry Her", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/79/79a5c2-her-eau-de-parfum-burberry_1200.jpg" },
-            { id: "43204", name: "Burberry weekend", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/49/49d62e-weekend-for-women-burberry_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "C. Herrera Vip 212 Man", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/7a/7a2e22-212-vip-men-eau-de-toilette-carolina-herrera_1200.jpg" },
-            { id: "00060", name: " C.H Bad Boy Dazzling Garden", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/d4/d45fdf-bad-boy-dazzling-garden-carolina-herrera_1200.jpg" },
-            { id: "43204", name: " C.H Good Girl", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/ee/ee205e-good-girl-eau-de-parfum-carolina-herrera_1200.jpg" },
-            { id: "00201", name: "C.Herrara Good G. Dazzling ", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/03/038ca7-good-girl-dazzling-garden-carolina-herrera_1200.jpg" },
-            { id: "43204", name: "Cartier Pasha", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/c8/c84d41-pasha-de-cartier-parfum-cartier_1200.jpg" },
-            { id: "43204", name: "Chanel Gabrielle", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/9d/9dc9c1-gabrielle-chanel-eau-de-parfum-chanel_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "00204", name: "Chanel No 5", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/64/6439ce-n-5-parfum-chanel_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "00078", name: "ChanelAllure sport Homme", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/user_imagery/33/33_205_b520a37df902543d484ac78a3f35061d_1200.jpg" },
-            { id: "00189", name: "Chloe by Chloe", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/85/857714-chloe-2007-eau-de-parfum-chloe_1200.jpg" },
-            { id: "43204", name: "CK one", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/11/11fed1-ck-one-eau-de-toilette-calvin-klein_1200.jpg" },
-            { id: "43204", name: "Coco Chanel", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/a2/a24a8c-coco-mademoiselle-eau-de-parfum-chanel_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "Mancera Coco Vanilla ", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/2a/2acfc8-coco-vanille-mancera_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "Coconut", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://www.blanda-beauty.com/cdn/shop/files/heretic-parfum-dirty-coconut-eau-de-parfum-878131_1800x1800.jpg?v=1729117848" },
-            { id: "43204", name: "Creed Aventos", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/ab/ab1e10-aventus-creed_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Creed silver mountain water", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/6d/6d2fe4-silver-mountain-water-creed_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " Creed wind flowers", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/39/390193-wind-flowers-creed_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "D&G Devotion", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/b9/b9dd03-devotion-eau-de-parfum-dolce-gabbana_1200.jpg" },
-            { id: "43204", name: "D&G Dolce Lily", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/65/65d1f9-dolce-lily-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " D&G K man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/bb/bbfff4-k-eau-de-toilette-dolce-gabbana_1200.jpg" },
-            { id: "43204", name: "D&G The one mysterious night", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/d1/d1c3ee-the-one-mysterious-night-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " D&G VIB 3", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/e0/e0ce12-dgvib3-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Davidoff Cool Water", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/97/979de9-cool-water-eau-de-toilette-davidoff_1200.jpg" },
-            { id: "43204", name: "Diesel by Diesel", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/7b/7b6d48-d-diesel_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "Dior Homme intense", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/47/47abe3-dior-homme-intense-2011-dior_1200.jpg" },
-            { id: "43204", name: "Dior Hypnotic Poison", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/b7/b78b42-hypnotic-poison-eau-de-toilette-dior_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Dior Jador", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/62/62f176-j-adore-eau-de-parfum-dior_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " Dior lucky", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/4a/4a_8d5faaa7be9a81bede8520c14fafffb361a2a2cc_1200.jpg" },
-            { id: "43204", name: " Dior poison girl", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/80/80_68627_52d722c166bcb0bfde83c9230a973e19_1200.jpg" },
-            { id: "43204", name: " Dior Sauvage", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/a2/a28d94-sauvage-eau-de-toilette-dior_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Dior Tobacolor", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/b0/b0_4ecc647eb3523f257d4c2e9443135f14345d1f9b_1200.jpg" },
-            { id: "43204", name: "Dolce Gabana The one Man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/4c/4c4732-the-one-for-men-eau-de-parfum-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Dolce Gabana the one Women", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/db/dbdf78-the-one-eau-de-parfum-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Dunhill Desire Blue man", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/96/96d3bc-desire-blue-eau-de-toilette-dunhill_1200.jpg" },
-            { id: "43204", name: "Dunhill Fresh man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/96/963423-dunhill-fresh-eau-de-toilette-dunhill_1200.jpg" },
-            { id: "43204", name: "Erba Gold Xerjoff", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/19/19_91eef7a983baf3dd0a5b7b81f96823c1061ceef5_1200.jpg" },
-            { id: "43204", name: "Escada Tropical", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://th.bing.com/th/id/R.06506c30361eee802ad63007307e0cf3?rik=wuqKwn35Svi4RA&pid=ImgRaw&r=0" },
-            { id: "43204", name: "Fleur du Desert", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/49/4907c9-fleur-du-desert-louis-vuitton_1200.jpg" },
-            { id: "43204", name: "Fleur Narcotique", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/7c/7c24d9-fleur-narcotique-eau-de-parfum-ex-nihilo_1200.jpg" },
-            { id: "43204", name: "Frederic malle the moon", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/6f/6f_c500e6ac5a7e6243f7e95e2f9ba5d6eb70033949_1200.jpg" },
-            { id: "43204", name: "Gisada Ambassador", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/85/85fcdf-ambassador-for-men-gisada_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Gisada Titanium silver", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/16/1650ad-titanium-gisada_1200.jpg" },
-            { id: "43204", name: "Givenchy Blue Label Man", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/4d/4deb33-givenchy-pour-homme-blue-label-after-shave-lotion-givenchy_1200.jpg" },
-            { id: "43204", name: "Givenchy Gentleman Reserve", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/31/31da71-gentleman-givenchy-reserve-privee-givenchy_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Givenchy L`interdit Women", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/17/17c266-l-interdit-eau-de-parfum-rouge-givenchy_1200.jpg" },
-            { id: "43204", name: "Givenchy pi", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/75/758d8e-pi-eau-de-parfum-givenchy_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Gold of Fire", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/58/58b0fb-god-of-fire-stephane-humbert-lucas_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Golden Dust", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/53/5394d1-golden-dust-sarahs-creations_1200.jpg" },
-            { id: "43204", name: "Gucci Bloom", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/7f/7f0554-bloom-eau-de-parfum-gucci_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Gucci guilty elixir", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/79/7960b0-guilty-elixir-de-parfum-pour-homme-gucci_1200.jpg" },
-            { id: "43204", name: "Gucci Guilty man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/17/179e2b-guilty-pour-homme-eau-de-toilette-gucci_1200.jpg" },
-            { id: "43204", name: "Gucci Oud", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/2f/2f65f0-guilty-oud-gucci_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Gucci Rush W", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/0c/0c8469-rush-gucci_1200.jpg" },
-            { id: "43204", name: "Guerlain habit rouge", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/51/51ea03-habit-rouge-eau-de-toilette-guerlain_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Guerlain santal royal", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/82/82f994-santal-royal-eau-de-parfum-guerlain_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Hugo Boss Man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/35/35d9db-hugo-eau-de-toilette-hugo-boss_1200.jpg" },
-            { id: "43204", name: "Imperial Valley Gissah", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f6a7b9-imperial-valley-eau-de-parfum-gissah_1200.jpg" },
-            { id: "43204", name: "Initio musk Therapy", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/53/53ca9a-musk-therapy-extrait-de-parfum-initio_1200.jpg" },
-            { id: "43204", name: "Initio Side Effect", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ef/ef758d-side-effect-initio_1200.jpg" },
-            { id: "43204", name: "Jo Malone Myrrh & Tonka cologn", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/4a/4a026f-myrrh-tonka-jo-malone_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Jo Malone poppy and Barley", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/09/09f4f3-poppy-barley-jo-malone_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Joop Homme", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f66660-joop-homme-eau-de-toilette-joop_1200.jpg" },
-            { id: "43204", name: "Joop Nightflight", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/2c/2c9fdf-nightflight-eau-de-toilette-joop_1200.jpg" },
-            { id: "43204", name: "JPG Devine", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/e2/e26b17-gaultier-divine-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "JPG Le male", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/71/71_13_c19ddcfabd29af1bdb94229883041eee_1200.jpg" },
-            { id: "43204", name: "JPG Le Male Elexier", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/f0/f0637b-le-male-elixir-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "JPG paradise Garden", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ae/aebaa7-le-beau-paradise-garden-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "JPG Scanda Les Parfum", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/06/068a57-scandal-pour-homme-le-parfum-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "JPG Scandal Man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a3/a33d6d-scandal-pour-homme-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "JPG Scandal Women", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/87/87760e-scandal-jean-paul-gaultier_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "JPG ultra male", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/0d/0d267c-ultra-male-jean-paul-gaultier_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "JPG2", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/75/75b07e-gaultier-2005-jean-paul-gaultier_1200.jpg" },
-            { id: "43204", name: "Kayali Musk", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/94/9493c7_musk-12-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Kayali Pistacchio gelato", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/5d/5d9e13-yum-pistachio-gelato-33-eau-de-parfum-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Kayali Vanilla 28", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/2e/2ed97a-vanilla-28-eau-de-parfum-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Kenzo flower", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ca/cafbcc-flower-by-kenzo-eau-de-parfum-kenzo_1200.jpg" },
-            { id: "43204", name: "Khaltat Night", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/23/23_d6e0a7625fe2787ac640f277e77d010e3a3e9e92_1200.jpg" },
-            { id: "43204", name: "Kilian Black Phantom", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/80/80e0d4-black-phantom-memento-mori-kilian_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "1", name: "Afternoon Swim", isNew: true, status: "sold", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://my.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-afternoon-swim--LP0313_PM2_Front%20view.png?wid=1090&hei=1090" },
+            { id: "00214", name: "Amuage guidance",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://cdn2.parfumdreams.de/image/cms/314301-1.webp?imwidth=1091" },
+            { id: "00101", name: " Anfas Ishq", isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://www.beauty-concept-shop.de/thumbnail/81/c7/b8/1671702892/121311_img-2625-anfas-ishq_720_1920x1920.jpg?ts=1671702892" },
+            { id: "00081", name: " Anfas Salam", isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://cdn.idealo.com/folder/Product/201247/1/201247169/s1_produktbild_max/anfas-salam-eau-de-parfum-75ml.jpg" },
+            { id: "00023", name: "Aqua di Gio Profondo",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://cdn2.parfumdreams.de/image/product/129672-207127-8-119.webp?box=528" },
+            { id: "43204", name: "Arabian Oud Amiri", isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/2f/2f0a15-amiri-arabian-oud_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "00206", name: "Arabian Oud Madawi",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/b5/b5_9ec50d0c904cb3f6902922aaaa6aee68483685fd_1200.jpg" },
+            { id: "43204", name: "Arabian oud Madawi Gold",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/7c/7ce50d-madawi-40-years-gold-edition-arabian-oud_1200.jpg" },
+            { id: "43204", name: "Arabian oud Resala",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/a3/a3_9be5a9dc1fe5bf548888042462dcc2bec122c8d8_1200.jpg" },
+            { id: "43204", name: " Armani black code",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/7e/7e2da4-armani-code-2004-black-code-eau-de-toilette-giorgio-armani_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "Armani Code",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/6e/6e_2cfddd5a735032ecd9367baf8882a844e523b87b_1200.jpg" },
+            { id: "00046", name: "Armani My way",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/b8/b89db8-my-way-eau-de-parfum-giorgio-armani_1200.jpg" },
+            { id: "00047", name: "Armani Si",isNew: false, status: "",prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f4/f451c2-si-eau-de-parfum-giorgio-armani_1200.jpg" },
+            { id: "43204", name: "Armani Si Passione Eclat",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0e/0e7719-si-passione-eclat-giorgio-armani_1200.jpg" },
+            { id: "00019", name: "Armani stronger with you",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a5/a54c0e-emporio-armani-stronger-with-you-giorgio-armani_1200.jpg" },
+            { id: "43204", name: "Armani stronger with you amber",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/cc/cc_3e612cd9230503215cd523ff5083602757163534_1200.jpg" },
+            { id: "00020", name: "Armani stronger with you intensly",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/5b/5b_5910b2eb7eba014b291393786d563ba7c2f34894_1200.jpg" },
+            { id: "43204", name: "Armani stronger with you leather", isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/91/91952c-emporio-armani-stronger-with-you-leather-giorgio-armani_1200.jpg" },
+            { id: "00021", name: "ArmaniAqua di Gio",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/0b/0be6c4-acqua-di-gio-pour-homme-eau-de-toilette-giorgio-armani_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "00022", name: "ArmaniAqua di Gio Profumo",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/02/02b55d-acqua-di-gio-profumo-parfum-giorgio-armani_1200.jpg" },
+            { id: "00179", name: "Atkinson oud save the king",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b2/b28f3c-oud-save-the-king-eau-de-parfum-atkinsons_1200.jpg" },
+            { id: "00193", name: "Azzaro Chrome",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/ce/cee179-chrome-eau-de-toilette-azzaro_1200.jpg" },
+            { id: "00076", name: "Azzaro most wanted",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0e/0e0c48-the-most-wanted-parfum-azzaro_1200.jpg" },
+            { id: "00122", name: "Baccarat Rouge 540",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/23/23e616-baccarat-rouge-540-eau-de-parfum-maison-francis-kurkdjian_1200.jpg" },
+            { id: "00100", name: "Bianco Latte",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/a2/a2_dda16b99e8f0090c48786f9f1a9953cf142783df_1200.jpg" },
+            { id: "00169", name: "Black Afgano",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/54/54f7d0-black-afgano-extrait-de-parfum-nasomatto_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Blanche bete",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/31/31cc3a-blanche-bete-liquides-imaginaires_1200.jpg" },
+            { id: "00077", name: "Bleu de Chanel",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/c8/c8_f8e5b8821be9d3f7890bcec35495974ad20ae396_1200.jpg" },
+            { id: "00156", name: "Blond Amber",isNew: false, status: "", prices: {"100g": "€26", "250g": "€60", "500g": "€110", "1000g": "€200"}, img: "https://media.parfumo.com/perfumes/5e/5eb07e-xxi-art-deco-blonde-amber-clive-christian_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "00185", name: "Boss Bottled",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/36/360206_boss-bottled-eau-de-toilette-hugo-boss_1200.jpg" },
+            { id: "00075", name: "Boss Bottled Elexier",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/c2/c20b08-boss-bottled-elixir-hugo-boss_1200.jpg" },
+            { id: "00198", name: "Boss Bottled Tonic",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/e4/e4db85-boss-bottled-tonic-hugo-boss_1200.jpg" },
+            { id: "43204", name: "Boss the scent elixir",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ce/ce3f91_the-scent-elixir-for-him-hugo-boss_1200.jpg" },
+            { id: "43204", name: " Boss the scent magnetic",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/29/29832e_the-scent-magnetic-for-him-hugo-boss_1200.jpg" },
+            { id: "00073", name: " Boss the scent man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/25/25f7b0_the-scent-for-him-eau-de-toilette-hugo-boss_1200.jpg" },
+            { id: "43204", name: "Bulgari Black Orient",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/1b/1baa58-bvlgari-man-black-orient-bvlgari_1200.jpg" },
+            { id: "00215", name: "Bulgari Tygar",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/96/9643ed-le-gemme-tygar-bvlgari_1200.jpg" },
+            { id: "00038", name: "Burberry Goddess",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/37/37a565-goddess-eau-de-parfum-burberry_1200.jpg" },
+            { id: "00043", name: "Burberry Her",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/79/79a5c2-her-eau-de-parfum-burberry_1200.jpg" },
+            { id: "43204", name: "Burberry weekend",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/49/49d62e-weekend-for-women-burberry_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "C. Herrera Vip 212 Man",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/7a/7a2e22-212-vip-men-eau-de-toilette-carolina-herrera_1200.jpg" },
+            { id: "00060", name: " C.H Bad Boy Dazzling Garden",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/d4/d45fdf-bad-boy-dazzling-garden-carolina-herrera_1200.jpg" },
+            { id: "43204", name: " C.H Good Girl",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/ee/ee205e-good-girl-eau-de-parfum-carolina-herrera_1200.jpg" },
+            { id: "00201", name: "C.Herrara Good G. Dazzling ",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/03/038ca7-good-girl-dazzling-garden-carolina-herrera_1200.jpg" },
+            { id: "43204", name: "Cartier Pasha",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/c8/c84d41-pasha-de-cartier-parfum-cartier_1200.jpg" },
+            { id: "43204", name: "Chanel Gabrielle",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/9d/9dc9c1-gabrielle-chanel-eau-de-parfum-chanel_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "00204", name: "Chanel No 5",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/64/6439ce-n-5-parfum-chanel_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "00078", name: "ChanelAllure sport Homme",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/user_imagery/33/33_205_b520a37df902543d484ac78a3f35061d_1200.jpg" },
+            { id: "00189", name: "Chloe by Chloe",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/85/857714-chloe-2007-eau-de-parfum-chloe_1200.jpg" },
+            { id: "43204", name: "CK one",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/11/11fed1-ck-one-eau-de-toilette-calvin-klein_1200.jpg" },
+            { id: "43204", name: "Coco Chanel",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/a2/a24a8c-coco-mademoiselle-eau-de-parfum-chanel_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "Mancera Coco Vanilla ",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/2a/2acfc8-coco-vanille-mancera_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "Coconut",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://www.blanda-beauty.com/cdn/shop/files/heretic-parfum-dirty-coconut-eau-de-parfum-878131_1800x1800.jpg?v=1729117848" },
+            { id: "43204", name: "Creed Aventos",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/ab/ab1e10-aventus-creed_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Creed silver mountain water",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/6d/6d2fe4-silver-mountain-water-creed_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " Creed wind flowers",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/39/390193-wind-flowers-creed_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "D&G Devotion",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/b9/b9dd03-devotion-eau-de-parfum-dolce-gabbana_1200.jpg" },
+            { id: "43204", name: "D&G Dolce Lily",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/65/65d1f9-dolce-lily-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " D&G K man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/bb/bbfff4-k-eau-de-toilette-dolce-gabbana_1200.jpg" },
+            { id: "43204", name: "D&G The one mysterious night",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/d1/d1c3ee-the-one-mysterious-night-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " D&G VIB 3",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/e0/e0ce12-dgvib3-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Davidoff Cool Water",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/97/979de9-cool-water-eau-de-toilette-davidoff_1200.jpg" },
+            { id: "43204", name: "Diesel by Diesel",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/7b/7b6d48-d-diesel_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "Dior Homme intense",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/47/47abe3-dior-homme-intense-2011-dior_1200.jpg" },
+            { id: "43204", name: "Dior Hypnotic Poison",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/b7/b78b42-hypnotic-poison-eau-de-toilette-dior_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Dior Jador",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/62/62f176-j-adore-eau-de-parfum-dior_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " Dior lucky",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/4a/4a_8d5faaa7be9a81bede8520c14fafffb361a2a2cc_1200.jpg" },
+            { id: "43204", name: " Dior poison girl",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/80/80_68627_52d722c166bcb0bfde83c9230a973e19_1200.jpg" },
+            { id: "43204", name: " Dior Sauvage",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/a2/a28d94-sauvage-eau-de-toilette-dior_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Dior Tobacolor",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/b0/b0_4ecc647eb3523f257d4c2e9443135f14345d1f9b_1200.jpg" },
+            { id: "43204", name: "Dolce Gabana The one Man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/4c/4c4732-the-one-for-men-eau-de-parfum-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Dolce Gabana the one Women",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/db/dbdf78-the-one-eau-de-parfum-dolce-gabbana_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Dunhill Desire Blue man",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/96/96d3bc-desire-blue-eau-de-toilette-dunhill_1200.jpg" },
+            { id: "43204", name: "Dunhill Fresh man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/96/963423-dunhill-fresh-eau-de-toilette-dunhill_1200.jpg" },
+            { id: "43204", name: "Erba Gold Xerjoff",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/19/19_91eef7a983baf3dd0a5b7b81f96823c1061ceef5_1200.jpg" },
+            { id: "43204", name: "Escada Tropical",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://th.bing.com/th/id/R.06506c30361eee802ad63007307e0cf3?rik=wuqKwn35Svi4RA&pid=ImgRaw&r=0" },
+            { id: "43204", name: "Fleur du Desert",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/49/4907c9-fleur-du-desert-louis-vuitton_1200.jpg" },
+            { id: "43204", name: "Fleur Narcotique",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/7c/7c24d9-fleur-narcotique-eau-de-parfum-ex-nihilo_1200.jpg" },
+            { id: "43204", name: "Frederic malle the moon",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/6f/6f_c500e6ac5a7e6243f7e95e2f9ba5d6eb70033949_1200.jpg" },
+            { id: "43204", name: "Gisada Ambassador",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/85/85fcdf-ambassador-for-men-gisada_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Gisada Titanium silver",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/16/1650ad-titanium-gisada_1200.jpg" },
+            { id: "43204", name: "Givenchy Blue Label Man",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/4d/4deb33-givenchy-pour-homme-blue-label-after-shave-lotion-givenchy_1200.jpg" },
+            { id: "43204", name: "Givenchy Gentleman Reserve",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/31/31da71-gentleman-givenchy-reserve-privee-givenchy_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Givenchy L`interdit Women",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/17/17c266-l-interdit-eau-de-parfum-rouge-givenchy_1200.jpg" },
+            { id: "43204", name: "Givenchy pi",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/75/758d8e-pi-eau-de-parfum-givenchy_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Gold of Fire",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/58/58b0fb-god-of-fire-stephane-humbert-lucas_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Golden Dust",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/53/5394d1-golden-dust-sarahs-creations_1200.jpg" },
+            { id: "43204", name: "Gucci Bloom",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/7f/7f0554-bloom-eau-de-parfum-gucci_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Gucci guilty elixir",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/79/7960b0-guilty-elixir-de-parfum-pour-homme-gucci_1200.jpg" },
+            { id: "43204", name: "Gucci Guilty man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/17/179e2b-guilty-pour-homme-eau-de-toilette-gucci_1200.jpg" },
+            { id: "43204", name: "Gucci Oud",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/2f/2f65f0-guilty-oud-gucci_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Gucci Rush W",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/0c/0c8469-rush-gucci_1200.jpg" },
+            { id: "43204", name: "Guerlain habit rouge",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/51/51ea03-habit-rouge-eau-de-toilette-guerlain_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Guerlain santal royal",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/82/82f994-santal-royal-eau-de-parfum-guerlain_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Hugo Boss Man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/35/35d9db-hugo-eau-de-toilette-hugo-boss_1200.jpg" },
+            { id: "43204", name: "Imperial Valley Gissah",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f6a7b9-imperial-valley-eau-de-parfum-gissah_1200.jpg" },
+            { id: "43204", name: "Initio musk Therapy",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/53/53ca9a-musk-therapy-extrait-de-parfum-initio_1200.jpg" },
+            { id: "43204", name: "Initio Side Effect",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ef/ef758d-side-effect-initio_1200.jpg" },
+            { id: "43204", name: "Jo Malone Myrrh & Tonka cologn",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/4a/4a026f-myrrh-tonka-jo-malone_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Jo Malone poppy and Barley",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/09/09f4f3-poppy-barley-jo-malone_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Joop Homme",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f66660-joop-homme-eau-de-toilette-joop_1200.jpg" },
+            { id: "43204", name: "Joop Nightflight",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/2c/2c9fdf-nightflight-eau-de-toilette-joop_1200.jpg" },
+            { id: "43204", name: "JPG Devine",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/e2/e26b17-gaultier-divine-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "JPG Le male",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/71/71_13_c19ddcfabd29af1bdb94229883041eee_1200.jpg" },
+            { id: "43204", name: "JPG Le Male Elexier",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/f0/f0637b-le-male-elixir-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "JPG paradise Garden",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ae/aebaa7-le-beau-paradise-garden-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "JPG Scanda Les Parfum",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/06/068a57-scandal-pour-homme-le-parfum-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "JPG Scandal Man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a3/a33d6d-scandal-pour-homme-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "JPG Scandal Women",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/87/87760e-scandal-jean-paul-gaultier_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "JPG ultra male",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/0d/0d267c-ultra-male-jean-paul-gaultier_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "JPG2",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/75/75b07e-gaultier-2005-jean-paul-gaultier_1200.jpg" },
+            { id: "43204", name: "Kayali Musk",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/94/9493c7_musk-12-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Kayali Pistacchio gelato",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/5d/5d9e13-yum-pistachio-gelato-33-eau-de-parfum-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Kayali Vanilla 28",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/2e/2ed97a-vanilla-28-eau-de-parfum-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Kenzo flower",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ca/cafbcc-flower-by-kenzo-eau-de-parfum-kenzo_1200.jpg" },
+            { id: "43204", name: "Khaltat Night",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/23/23_d6e0a7625fe2787ac640f277e77d010e3a3e9e92_1200.jpg" },
+            { id: "43204", name: "Kilian Black Phantom",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/80/80e0d4-black-phantom-memento-mori-kilian_1200.jpg?width=720&aspect_ratio=1:1" },
             { id: "43204", name: "Kilian Good Girl Gone bad", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/user_imagery/03/03_20011_0611a19a094fe9a7038f34ebaa95ba62_1200.jpg" },
             { id: "43204", name: "Killian Angels Share", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/98/98e964-angels-share-kilian_1200.jpg?width=720&aspect_ratio=1:1" },
             { id: "43204", name: "Lacoste Blanc Man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/61/617da1-l-12-12-blanc-eau-de-lacoste-l-12-12-blanc-eau-de-toilette-lacoste_1200.jpg" },
@@ -337,191 +306,209 @@
             { id: "43204", name: "Mon Guerlain", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/46/460249-mon-guerlain-eau-de-parfum-guerlain_1200.jpg" },
             { id: "43204", name: "Montale Arabians Tonka", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/04/04ddf8-arabians-tonka-montale_1200.jpg" },
             { id: "43204", name: "Montale itense cafe", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/af/af15b7-ristretto-intense-cafe-montale_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Montale Mukhallat", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/user_imagery/75/75_de06517da16fb2242a678175edc59bccbb3a0db2_1200.jpg" },
+            { id: "43204", name: "Montale Mukhallat",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/user_imagery/75/75_de06517da16fb2242a678175edc59bccbb3a0db2_1200.jpg" },
             { id: "43204", name: "Montale Rendez vous a Milan", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/7b/7b55b5-rendez-vous-a-milan-montale_1200.jpg" },
             { id: "43204", name: "Montale roses musk", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/26/260a90-roses-musk-eau-de-parfum-montale_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Montale sensual instinct", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/af/af15b7-ristretto-intense-cafe-montale_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Montale Starry Night", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/92/92ad3e-starry-nights-montale_1200.jpg" },
-            { id: "43204", name: "Montblanc Explorer Platinum", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/48/48603f-explorer-platinum-montblanc_1200.jpg" },
-            { id: "43204", name: "Montblanc legend", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/dc/dcdcf0-legend-eau-de-parfum-montblanc_1200.jpg" },
-            { id: "43204", name: "Musk Cashmere", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/82/827b43-cashmere-musk-abdul-samad-al-qurashi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Musk Tahara milky pink", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/bc/bc6372-tahara-pink-musk-tapputi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Narciso R. All of me", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/b0/b00a22-all-of-me-eau-de-parfum-narciso-rodriguez_1200.jpg" },
-            { id: "43204", name: "Narciso R. Cristal", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/6f/6f4b72-narciso-eau-de-parfum-cristal-narciso-rodriguez_1200.jpg" },
-            { id: "43204", name: "Narciso R. Fleur musc", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/b4/b461ea-for-her-fleur-musc-eau-de-parfum-narciso-rodriguez_1200.jpg" },
-            { id: "43204", name: "Nautika Voyage man", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/4f/4f35dd-voyage-eau-de-toilette-nautica_1200.jpg" },
-            { id: "43204", name: "Nishane Hacivat", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/14/142835-hacivat-nishane_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Oajan ", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/4e/4eac7d-oajan-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "Orto Parisi Bergamask", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/25/253ace-bergamask-orto-parisi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Orto Parisi Megamare", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/0f/0ff2f2-megamare-orto-parisi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Oud Maracuja", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/e7/e71f94-oud-maracuja-maison-crivelli_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "P.Rabanne Black XS", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/69/69ee03-black-xs-eau-de-toilette-rabanne_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "P.Rabanne Fame", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/a3/a3d512-fame-eau-de-parfum-rabanne_1200.jpg" },
-            { id: "43204", name: "P.Rabanne Olympea intense", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/04/0451e5-olympea-intense-rabanne_1200.jpg" },
-            { id: "43204", name: "P.Rabanne one Milion", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/c5/c50bf0_1-million-eau-de-toilette-rabanne_1200.jpg" },
+            { id: "43204", name: "Montale sensual instinct",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/af/af15b7-ristretto-intense-cafe-montale_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Montale Starry Night",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/92/92ad3e-starry-nights-montale_1200.jpg" },
+            { id: "43204", name: "Montblanc Explorer Platinum",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/48/48603f-explorer-platinum-montblanc_1200.jpg" },
+            { id: "43204", name: "Montblanc legend",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/dc/dcdcf0-legend-eau-de-parfum-montblanc_1200.jpg" },
+            { id: "43204", name: "Musk Cashmere",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/82/827b43-cashmere-musk-abdul-samad-al-qurashi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Musk Tahara milky pink",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/bc/bc6372-tahara-pink-musk-tapputi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Narciso R. All of me",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/b0/b00a22-all-of-me-eau-de-parfum-narciso-rodriguez_1200.jpg" },
+            { id: "43204", name: "Narciso R. Cristal",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/6f/6f4b72-narciso-eau-de-parfum-cristal-narciso-rodriguez_1200.jpg" },
+            { id: "43204", name: "Narciso R. Fleur musc",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/b4/b461ea-for-her-fleur-musc-eau-de-parfum-narciso-rodriguez_1200.jpg" },
+            { id: "43204", name: "Nautika Voyage man",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/4f/4f35dd-voyage-eau-de-toilette-nautica_1200.jpg" },
+            { id: "43204", name: "Nishane Hacivat",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/14/142835-hacivat-nishane_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Oajan ",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/4e/4eac7d-oajan-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "Orto Parisi Bergamask",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/25/253ace-bergamask-orto-parisi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Orto Parisi Megamare",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/0f/0ff2f2-megamare-orto-parisi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Oud Maracuja",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/e7/e71f94-oud-maracuja-maison-crivelli_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "P.Rabanne Black XS",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/69/69ee03-black-xs-eau-de-toilette-rabanne_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "P.Rabanne Fame",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/a3/a3d512-fame-eau-de-parfum-rabanne_1200.jpg" },
+            { id: "43204", name: "P.Rabanne Olympea intense",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/04/0451e5-olympea-intense-rabanne_1200.jpg" },
+            { id: "43204", name: "P.Rabanne one Milion",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/c5/c50bf0_1-million-eau-de-toilette-rabanne_1200.jpg" },
             { id: "43204", name: "P.Rabanne one million golden oud", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a6/a6739a-1-million-golden-oud-rabanne_1200.jpg" },
-            { id: "43204", name: "P.Rabanne Phantom", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/c4/c4c66f-phantom-rabanne_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "P.Rabanne pure XS", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/1e/1e_89780_9ffd8cc55fd1995067335dbd9bcb0cb4_1200.jpg" },
-            { id: "43204", name: "Pacco R. Lady Million", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/16/168a5d-lady-million-eau-de-parfum-rabanne_1200.jpg" },
-            { id: "43204", name: "Louis Vuittons Paciffic Chill", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/2a/2a4869-pacific-chill-louis-vuitton_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Althair", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/3c/3cff7a-althair-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Herod", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/2f/2f0310-herod-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Layton", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/59/596164-layton-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Valaya", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/2a/2a_26e93e4becc42d883c2a55ba6d16226d5f0e83f9_1200.jpg" },
-            { id: "43204", name: "Paris Hilton for Men", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/bf/bffc4d-paris-hilton-for-men-paris-hilton_1200.jpg" },
-            { id: "43204", name: "Paris Hilton Heiress", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f0/f05cce-heiress-eau-de-parfum-paris-hilton_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Pegasus", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/9a/9a28ab-pegasus-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "Penhaligons Halfeti", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/d8/d836dc-halfeti-penhaligon-s_1200.jpg" },
-            { id: "43204", name: "Parfums de Marly Perseus ", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/3e/3e168b-perseus-parfums-de-marly_1200.jpg" },
-            { id: "43204", name: "P.Rabanne black XS excess", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/5d/5d_16344_6c3e606372fe5d130dd6dc75846ec4c0_1200.jpg" },
-            { id: "43204", name: "P.Rabanne Invictus", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/02/02bdd3-invictus-eau-de-toilette-rabanne_1200.jpg" },
-            { id: "43204", name: "P.Rabanne Invictus Aqua", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/b3/b3_68438_b0168568e3793086ad633646b24bb9b7_1200.jpg" },
-            { id: "43204", name: "P.Rabanne Invictus Victory", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/94/94fa4f-invictus-victory-rabanne_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "P.Rabanne one million Elixier", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/6c/6c61cd-1-million-elixir-rabanne_1200.jpg" },
-            { id: "43204", name: "P.Rabanne one million lucky", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/4e/4e914b-1-million-lucky-rabanne_1200.jpg" },
-            { id: "43204", name: "Prada Luna Rossa", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/e1/e15274-luna-rossa-eau-de-toilette-prada_1200.jpg" },
-            { id: "43204", name: "Prada Luna Rossa black", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/1f/1fb229-luna-rossa-black-prada_1200.jpg" },
-            { id: "43204", name: "Prada Paradox", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/80/80bfd2-paradoxe-prada_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Qisa la lawna fali", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f6a7b9-imperial-valley-eau-de-parfum-gissah_1200.jpg" },
-            { id: "43204", name: "Roja Aoud", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/a8/a8ce5c-amber-aoud-parfum-roja-parfums_1200.jpg" },
-            { id: "43204", name: "Roja Elysium", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/4e/4e6e77_elysium-parfum-cologne-eau-de-parfum-roja-parfums_1200.jpg" },
-            { id: "43204", name: "Shaghaf oud Tonka", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/d5/d5_8ec9bf175aa7f5c9db8aaa979a9719133ae8bb81_1200.jpg" },
-            { id: "43204", name: "Smoking Hot Kilian", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/42/427006-smoking-hot-kilian_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Sospiro Opera", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/8a/8a901b_opera-xerjoff_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Stronger with you Tobacco", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ab/ab6aec-emporio-armani-stronger-with-you-tobacco-giorgio-armani_1200.jpg" },
-            { id: "43204", name: "Sultan 9", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://cdn.idealo.com/folder/Product/203285/7/203285782/s1_produktbild_max/collection-prestige-9-sultan-eau-de-parfum-50ml.jpg" },
-            { id: "43204", name: "Sweet Dubai", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "" },
-            { id: "43204", name: "T M Alien Goddess", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/aa/aa41b7-alien-goddess-eau-de-parfum-mugler_1200.jpg" },
-            { id: "43204", name: "T M Angel", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/f4/f489c2-angel-nova-eau-de-parfum-mugler_1200.jpg" },
-            { id: "43204", name: "Therre D́ Hermes", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/a0/a0877a-terre-d-hermes-eau-de-toilette-hermes_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tintizeinsanae Terenzi Porpor Extrait", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/6f/6f2629-porpora-tiziana-terenzi_1200.jpg?width=480&aspect_ratio=1:1" },
-            { id: "43204", name: "Tiziana Terenzi Delox", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/b7/b75a6d-delox-extrait-de-parfum-tiziana-terenzi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tiziana Terenzi Kirke", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/c4/c4bcd5-kirke-extrait-de-parfum-tiziana-terenzi_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "TM Alien", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/99/998f25_alien-eau-de-parfum-mugler_1200.jpg" },
-            { id: "43204", name: "Tom Ford bitter peach", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/e3/e3f5b6-bitter-peach-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Black Orchid", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/4a/4a5ea0-black-orchid-eau-de-parfum-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford CostaAzzura", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/ef/ef00b2-costa-azzurra-parfum-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford F. Faboulus", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/c4/c4e9e8-fucking-fabulous-fabulous-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Lost Cherry", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/1b/1b6cbf-lost-cherry-eau-de-parfum-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford Métallique", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/21/21380e-metallique-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford Neroli Portofino", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/5c/5ccfe2-neroli-portofino-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Noir Extreme", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/8f/8ff00e-noir-extreme-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Ombre Leather", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/4f/4ff96d-ombre-leather-2018-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Oud Minerale", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/14/143592-oud-minerale-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Oud Wood", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/67/67ba08-oud-wood-eau-de-parfum-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford Soleil Blanc", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/b3/b3f32e-soleil-blanc-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Tobacco Vanille", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/d8/d8c1f6_tobacco-vanille-eau-de-parfum-tom-ford_1200.jpg" },
-            { id: "43204", name: "Tom Ford Tuscan Leather", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/3c/3c62aa-tuscan-leather-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford Vanilla Sex", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/a5/a5bd53-vanilla-sex-vanilla-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford vanille fatale", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/a6/a6bb83-vanille-fatale-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tom Ford white patchouli", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/bd/bdeac7-white-patchouli-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " Tom Ford Noir de Noir", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/33/3365c4-noir-de-noir-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Tommy Men", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/b9/b975d1-tommy-cologne-tommy-hilfiger_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Valentino Born in Roma donna", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a6/a6f4f7-valentino-donna-born-in-roma-eau-de-parfum-valentino_1200.jpg" },
-            { id: "43204", name: "Valentino Born in Rome uomo", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/f3/f35ebb-valentino-uomo-2014-eau-de-toilette-valentino_1200.jpg" },
-            { id: "43204", name: "Kayali Vanilla Candy ", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/3e/3ecb5c-vanilla-candy-rock-sugar-42-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Vanilla Powder Matiere", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/75/75cd59-vanilla-powder-eau-de-parfum-matiere-premiere_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Versace Blue Jeans Man", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/7a/7a5e99-blue-jeans-versace_1200.jpg" },
-            { id: "43204", name: "Versace bright Crystal Women", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/81/81642f-bright-crystal-eau-de-toilette-versace_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Versace Crystal Noir Women", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/61/612d9d-crystal-noir-eau-de-parfum-versace_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Versace Eros", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/6f/6f25f5-eros-eau-de-toilette-versace_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: "Versace Eros Flame", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/c0/c00c97-eros-flame-versace_1200.jpg" },
-            { id: "43204", name: "VR Spice Bomb", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/38/38667a-spicebomb-viktor-rolf_1200.jpg" },
-            { id: "43204", name: "VR Spice Bomb night vision", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/4d/4dd74c-spicebomb-night-vision-eau-de-parfum-viktor-rolf_1200.jpg" },
-            { id: "43204", name: "X for Man Clive Cristian", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b9/b95b3e-x-for-men-clive-christian_1200.jpg" },
-            { id: "43204", name: "Xerjoff 40 Knots", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/ea/ea102c_40-knots-xerjoff_1200.jpg" },
-            { id: "43204", name: " Xerjoff Accento", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/c4/c4ebaa_accento-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Alexandria 2", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/02/02b460_alexandria-ii-parfum-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Empiryan", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/bd/bd0fef-empiryan-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Erba Pura", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/73/73e291_erba-pura-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff gran ballo", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b8/b88996-casamorati-gran-ballo-eau-de-parfum-xerjoff_1200.jpg" },
-            { id: "43204", name: " Xerjoff groove xcape", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/87/87f6d7-groove-xcape-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Italica", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/d5/d5c13f-casamorati-italica-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Lira", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f0/f0b922-casamorati-lira-eau-de-parfum-xerjoff_1200.jpg" },
-            { id: "43204", name: " Xerjoff more than words", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b5/b559e4-more-than-words-xerjoff_1200.jpg" },
+            { id: "43204", name: "P.Rabanne Phantom",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/c4/c4c66f-phantom-rabanne_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "P.Rabanne pure XS",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/user_imagery/1e/1e_89780_9ffd8cc55fd1995067335dbd9bcb0cb4_1200.jpg" },
+            { id: "43204", name: "Pacco R. Lady Million",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/16/168a5d-lady-million-eau-de-parfum-rabanne_1200.jpg" },
+            { id: "43204", name: "Louis Vuittons Paciffic Chill", isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/2a/2a4869-pacific-chill-louis-vuitton_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Althair",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/3c/3cff7a-althair-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Herod",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/2f/2f0310-herod-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Layton",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/59/596164-layton-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Valaya",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/user_imagery/2a/2a_26e93e4becc42d883c2a55ba6d16226d5f0e83f9_1200.jpg" },
+            { id: "43204", name: "Paris Hilton for Men",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/bf/bffc4d-paris-hilton-for-men-paris-hilton_1200.jpg" },
+            { id: "43204", name: "Paris Hilton Heiress",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f0/f05cce-heiress-eau-de-parfum-paris-hilton_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Pegasus",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/9a/9a28ab-pegasus-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "Penhaligons Halfeti",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/d8/d836dc-halfeti-penhaligon-s_1200.jpg" },
+            { id: "43204", name: "Parfums de Marly Perseus ",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/3e/3e168b-perseus-parfums-de-marly_1200.jpg" },
+            { id: "43204", name: "P.Rabanne black XS excess",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/5d/5d_16344_6c3e606372fe5d130dd6dc75846ec4c0_1200.jpg" },
+            { id: "43204", name: "P.Rabanne Invictus",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/02/02bdd3-invictus-eau-de-toilette-rabanne_1200.jpg" },
+            { id: "43204", name: "P.Rabanne Invictus Aqua",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/b3/b3_68438_b0168568e3793086ad633646b24bb9b7_1200.jpg" },
+            { id: "43204", name: "P.Rabanne Invictus Victory",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/94/94fa4f-invictus-victory-rabanne_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "P.Rabanne one million Elixier",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/6c/6c61cd-1-million-elixir-rabanne_1200.jpg" },
+            { id: "43204", name: "P.Rabanne one million lucky",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/4e/4e914b-1-million-lucky-rabanne_1200.jpg" },
+            { id: "43204", name: "Prada Luna Rossa", isNew: false, status: "",prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/e1/e15274-luna-rossa-eau-de-toilette-prada_1200.jpg" },
+            { id: "43204", name: "Prada Luna Rossa black",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/1f/1fb229-luna-rossa-black-prada_1200.jpg" },
+            { id: "43204", name: "Prada Paradox",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/80/80bfd2-paradoxe-prada_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Qisa la lawna fali",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/f6/f6a7b9-imperial-valley-eau-de-parfum-gissah_1200.jpg" },
+            { id: "43204", name: "Roja Aoud",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/a8/a8ce5c-amber-aoud-parfum-roja-parfums_1200.jpg" },
+            { id: "43204", name: "Roja Elysium",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/4e/4e6e77_elysium-parfum-cologne-eau-de-parfum-roja-parfums_1200.jpg" },
+            { id: "43204", name: "Shaghaf oud Tonka",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/user_imagery/d5/d5_8ec9bf175aa7f5c9db8aaa979a9719133ae8bb81_1200.jpg" },
+            { id: "43204", name: "Smoking Hot Kilian",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/42/427006-smoking-hot-kilian_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Sospiro Opera",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/8a/8a901b_opera-xerjoff_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Stronger with you Tobacco",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ab/ab6aec-emporio-armani-stronger-with-you-tobacco-giorgio-armani_1200.jpg" },
+            { id: "43204", name: "Sultan 9",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://cdn.idealo.com/folder/Product/203285/7/203285782/s1_produktbild_max/collection-prestige-9-sultan-eau-de-parfum-50ml.jpg" },
+            { id: "43204", name: "Sweet Dubai",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "" },
+            { id: "43204", name: "T M Alien Goddess",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/aa/aa41b7-alien-goddess-eau-de-parfum-mugler_1200.jpg" },
+            { id: "43204", name: "T M Angel",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/f4/f489c2-angel-nova-eau-de-parfum-mugler_1200.jpg" },
+            { id: "43204", name: "Therre D́ Hermes",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/a0/a0877a-terre-d-hermes-eau-de-toilette-hermes_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tintizeinsanae Terenzi Porpor Extrait",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/6f/6f2629-porpora-tiziana-terenzi_1200.jpg?width=480&aspect_ratio=1:1" },
+            { id: "43204", name: "Tiziana Terenzi Delox",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/b7/b75a6d-delox-extrait-de-parfum-tiziana-terenzi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tiziana Terenzi Kirke",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/c4/c4bcd5-kirke-extrait-de-parfum-tiziana-terenzi_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "TM Alien",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/99/998f25_alien-eau-de-parfum-mugler_1200.jpg" },
+            { id: "43204", name: "Tom Ford bitter peach",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/e3/e3f5b6-bitter-peach-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Black Orchid",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/4a/4a5ea0-black-orchid-eau-de-parfum-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford CostaAzzura",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/ef/ef00b2-costa-azzurra-parfum-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford F. Faboulus",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/c4/c4e9e8-fucking-fabulous-fabulous-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Lost Cherry",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/1b/1b6cbf-lost-cherry-eau-de-parfum-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford Métallique",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/21/21380e-metallique-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford Neroli Portofino",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/5c/5ccfe2-neroli-portofino-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Noir Extreme",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfumes/8f/8ff00e-noir-extreme-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Ombre Leather",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/4f/4ff96d-ombre-leather-2018-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Oud Minerale",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/14/143592-oud-minerale-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Oud Wood",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/67/67ba08-oud-wood-eau-de-parfum-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford Soleil Blanc",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/b3/b3f32e-soleil-blanc-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Tobacco Vanille",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/d8/d8c1f6_tobacco-vanille-eau-de-parfum-tom-ford_1200.jpg" },
+            { id: "43204", name: "Tom Ford Tuscan Leather",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/3c/3c62aa-tuscan-leather-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford Vanilla Sex",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/a5/a5bd53-vanilla-sex-vanilla-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford vanille fatale",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/a6/a6bb83-vanille-fatale-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tom Ford white patchouli",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/bd/bdeac7-white-patchouli-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " Tom Ford Noir de Noir",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/33/3365c4-noir-de-noir-eau-de-parfum-tom-ford_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Tommy Men",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/b9/b975d1-tommy-cologne-tommy-hilfiger_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Valentino Born in Roma donna",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/a6/a6f4f7-valentino-donna-born-in-roma-eau-de-parfum-valentino_1200.jpg" },
+            { id: "43204", name: "Valentino Born in Rome uomo",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/f3/f35ebb-valentino-uomo-2014-eau-de-toilette-valentino_1200.jpg" },
+            { id: "43204", name: "Kayali Vanilla Candy ",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/3e/3ecb5c-vanilla-candy-rock-sugar-42-kayali_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Vanilla Powder Matiere",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfumes/75/75cd59-vanilla-powder-eau-de-parfum-matiere-premiere_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Versace Blue Jeans Man",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/7a/7a5e99-blue-jeans-versace_1200.jpg" },
+            { id: "43204", name: "Versace bright Crystal Women",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/81/81642f-bright-crystal-eau-de-toilette-versace_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Versace Crystal Noir Women",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfumes/61/612d9d-crystal-noir-eau-de-parfum-versace_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Versace Eros",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfumes/6f/6f25f5-eros-eau-de-toilette-versace_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: "Versace Eros Flame", isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/c0/c00c97-eros-flame-versace_1200.jpg" },
+            { id: "43204", name: "VR Spice Bomb",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/38/38667a-spicebomb-viktor-rolf_1200.jpg" },
+            { id: "43204", name: "VR Spice Bomb night vision",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/4d/4dd74c-spicebomb-night-vision-eau-de-parfum-viktor-rolf_1200.jpg" },
+            { id: "43204", name: "X for Man Clive Cristian",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b9/b95b3e-x-for-men-clive-christian_1200.jpg" },
+            { id: "43204", name: "Xerjoff 40 Knots",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/ea/ea102c_40-knots-xerjoff_1200.jpg" },
+            { id: "43204", name: " Xerjoff Accento",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/c4/c4ebaa_accento-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Alexandria 2",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/02/02b460_alexandria-ii-parfum-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Empiryan",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/bd/bd0fef-empiryan-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Erba Pura",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/73/73e291_erba-pura-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff gran ballo",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b8/b88996-casamorati-gran-ballo-eau-de-parfum-xerjoff_1200.jpg" },
+            { id: "43204", name: " Xerjoff groove xcape",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/87/87f6d7-groove-xcape-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Italica",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/d5/d5c13f-casamorati-italica-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Lira",isNew: false, status: "", prices: {"100g": "€16", "250g": "€30", "500g": "€50", "1000g": "€90"}, img: "https://media.parfumo.com/perfume_imagery/f0/f0b922-casamorati-lira-eau-de-parfum-xerjoff_1200.jpg" },
+            { id: "43204", name: " Xerjoff more than words",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/b5/b559e4-more-than-words-xerjoff_1200.jpg" },
             { id: "43204", name: " Xerjoff Naxos", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/ea/ea72ba_naxos-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Torino 21", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/90/905933_torino21-xerjoff_1200.jpg" },
-            { id: "43204", name: "Xerjoff Uden Overdose", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ff/ffeafe_uden-overdose-xerjoff_1200.jpg" },
-            { id: "43204", name: "Yara Pink", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/c6/c6c5c9-yara-eau-de-parfum-lattafa_1200.jpg" },
-            { id: "43204", name: "YSL Babycat", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/c6/c61437-le-vestiaire-babycat-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL Black Opium", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/55/550f0b-black-opium-eau-de-parfum-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL L`Home", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/12/129c54-l-homme-eau-de-toilette-yves-saint-laurent_1200.jpg?width=720&aspect_ratio=1:1" },
-            { id: "43204", name: " YSL Libre absolu", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/30/306ff1-libre-l-absolu-platine-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL Libre intense", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/e5/e54a64-libre-eau-de-parfum-intense-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL myself", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/00/008259-myslf-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL Opium", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0c/0c2bca-opium-2009-eau-de-parfum-yves-saint-laurent_1200.jpg" },
-            { id: "43204", name: "YSL Y", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/04/04a871-y-eau-de-parfum-yves-saint-laurent_1200.jpg" },
-     ];
+            { id: "43204", name: "Xerjoff Torino 21",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/90/905933_torino21-xerjoff_1200.jpg" },
+            { id: "43204", name: "Xerjoff Uden Overdose",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/ff/ffeafe_uden-overdose-xerjoff_1200.jpg" },
+            { id: "43204", name: "Yara Pink",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/c6/c6c5c9-yara-eau-de-parfum-lattafa_1200.jpg" },
+            { id: "43204", name: "YSL Babycat",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/c6/c61437-le-vestiaire-babycat-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL Black Opium",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/55/550f0b-black-opium-eau-de-parfum-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL L`Home",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfumes/12/129c54-l-homme-eau-de-toilette-yves-saint-laurent_1200.jpg?width=720&aspect_ratio=1:1" },
+            { id: "43204", name: " YSL Libre absolu",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/30/306ff1-libre-l-absolu-platine-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL Libre intense",isNew: false, status: "", prices: {"100g": "€18", "250g": "€34", "500g": "€60", "1000g": "€100"}, img: "https://media.parfumo.com/perfume_imagery/e5/e54a64-libre-eau-de-parfum-intense-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL myself",isNew: false, status: "", prices: {"100g": "€24", "250g": "€55", "500g": "€100", "1000g": "€190"}, img: "https://media.parfumo.com/perfume_imagery/00/008259-myslf-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL Opium",isNew: false, status: "", prices: {"100g": "€20", "250g": "€45", "500g": "€80", "1000g": "€140"}, img: "https://media.parfumo.com/perfume_imagery/0c/0c2bca-opium-2009-eau-de-parfum-yves-saint-laurent_1200.jpg" },
+            { id: "43204", name: "YSL Y",isNew: false, status: "", prices: {"100g": "€22", "250g": "€50", "500g": "€90", "1000g": "€160"}, img: "https://media.parfumo.com/perfume_imagery/04/04a871-y-eau-de-parfum-yves-saint-laurent_1200.jpg" },
+   
+        ];
 
         function renderAll() {
             const container = document.getElementById('perfumeContainer');
-            container.innerHTML = perfumes.map(p => `
-                <div class="card">
-                    ${p.isNew ? '<div class="new-badge">New</div>' : ''}
-                    <img src="${p.img}" alt="${p.name}">
-                    <h3>${p.name}</h3>
+            container.innerHTML = perfumes.map(p => {
+                const isSold = p.status === "sold";
+                return `
+                <div class="card" style="${isSold ? 'opacity:0.6;' : ''}">
+                    ${p.isNew ? '<div class="new-badge">NEW</div>' : ''}
+                    ${isSold ? '<div class="sold-out-badge">SOLD OUT</div>' : ''}
+                    <img src="${p.img}">
+                    <h3 style="font-size:15px; margin: 10px 0; text-align:left;">${p.name}</h3>
                     <div class="price-info">
                         ${Object.entries(p.prices).map(([size, price]) => `
-                            <div class="price-row" onclick="addToCart('${p.name}', '${size}', '${price}')">
-                                <span>${size}</span> <span class="price-val">${price}</span>
+                            <div class="price-row" onclick="${isSold ? '' : `addToCart('${p.name}', '${size}', '${price}')`}">
+                                <span>${size}</span> <span style="font-weight:bold; color:var(--primary-color);">${price}</span>
                             </div>
                         `).join('')}
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
-        function addToCart(name, size, price) {
-            cart.push({name, size, price});
-            updateUI();
-            const t = document.getElementById("toast");
-            t.className = "show";
-            setTimeout(() => { t.className = t.className.replace("show", ""); }, 2000);
+        function addToCart(name, size, priceText) {
+            // حل ذكي: سحب الرقم فقط للحساب وحفظ النص الأصلي للعرض
+            let numericPrice = parseFloat(priceText.toString().replace(/[^\d.]/g, '')) || 0;
+            cart.push({ name, size, price: numericPrice, displayPrice: priceText });
+            updateCartIcon();
         }
 
-        function calculateTotal() {
-            return cart.reduce((sum, item) => sum + parseFloat(item.price.replace(/[^\d.]/g, '')), 0);
-        }
-
-        function updateUI() {
+        function updateCartIcon() {
             document.getElementById('cartCount').innerText = cart.length;
-            document.getElementById('totalValue').innerText = calculateTotal() + "€";
+            const icon = document.querySelector('.cart-top-corner i');
+            icon.classList.add('animate-cart');
+            setTimeout(() => icon.classList.remove('animate-cart'), 400);
         }
 
         function toggleCart() {
             const modal = document.getElementById('cartModal');
             modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
-            const list = document.getElementById('cartItemsList');
-            if (cart.length === 0) { list.innerHTML = "<p style='text-align:center'>Cart is empty</p>"; return; }
-            list.innerHTML = cart.map((item, i) => `
-                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee;">
-                    <span>${item.name} (${item.size})</span>
-                    <span>${item.price} <i class="fas fa-trash-alt" style="color:red; cursor:pointer" onclick="removeItem(${i})"></i></span>
-                </div>`).join('');
+            renderCart();
         }
 
-        function removeItem(i) { cart.splice(i, 1); updateUI(); toggleCart(); toggleCart(); }
+        function renderCart() {
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+            if (cart.length === 0) {
+                list.innerHTML = "<p style='text-align:center;'>Empty Cart</p>";
+                totalEl.innerText = "Total: 0€";
+                return;
+            }
+            let sum = 0;
+            list.innerHTML = cart.map((item, i) => {
+                sum += item.price;
+                return `
+                <div class="cart-item">
+                    <span>${item.name} (${item.size})</span>
+                    <span>${item.displayPrice} <i class="fas fa-trash-alt" style="color:red; cursor:pointer; margin-left:10px;" onclick="removeFromCart(${i})"></i></span>
+                </div>`;
+            }).join('');
+            totalEl.innerText = `Total: ${sum}€`;
+        }
 
-        function sendToWhatsApp() {
-            const name = document.getElementById('custName').value;
-            const city = document.getElementById('custCity').value;
-            if(cart.length === 0) return alert("Cart is empty!");
-            if(!name || !city) return alert("Please fill in your name and address");
-            
-            let text = `New Order 🛍️\nName: ${name}\nAddress: ${city}\n----------------\n`;
-            cart.forEach((it, i) => { text += `${i+1}- ${it.name} (${it.size}) - ${it.price}\n`; });
-            text += `----------------\nTotal: ${calculateTotal()}€`;
-            window.open(`https://wa.me/${myWhatsApp}?text=${encodeURIComponent(text)}`, '_blank');
+        function removeFromCart(i) {
+            cart.splice(i, 1);
+            document.getElementById('cartCount').innerText = cart.length;
+            renderCart();
         }
 
         function filterPerfumes() {
             const q = document.getElementById('searchInput').value.toLowerCase();
             const cards = document.querySelectorAll('.card');
-            cards.forEach((c, index) => {
-                const name = perfumes[index].name.toLowerCase();
-                c.style.display = name.includes(q) ? 'flex' : 'none';
+            perfumes.forEach((p, i) => {
+                cards[i].style.display = p.name.toLowerCase().includes(q) ? 'flex' : 'none';
             });
         }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('custName').value;
+            const city = document.getElementById('custCity').value;
+            if(cart.length === 0 || !name || !city) return alert("Please fill info");
+            let msg = `New Order 🛍️\nName: ${name}\nAddress: ${city}\n\n`;
+            let total = 0;
+            cart.forEach((it, i) => { msg += `${i+1}. ${it.name} (${it.size}) - ${it.displayPrice}\n`; total += it.price; });
+            msg += `\nTotal: ${total}€`;
+            window.open(`https://wa.me/${myWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
         renderAll();
     </script>
 </body>
